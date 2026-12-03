@@ -12,39 +12,91 @@ html, body {
   background: #fff;
 }
 body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 22px;
+  overflow: hidden;
   font: 15px/1.4 Helvetica, Arial, sans-serif;
   color: #111;
-}
-img {
-  display: block;
-  max-width: 70vw;
-  max-height: 72vh;
-  width: auto;
-  height: auto;
+  --h: min(70vh, 38vw / .597);
+  --gap: max(2vw, 110px);
 }
 a {
   color: #111;
 }
-small {
-  color: #777;
-  font-size: 12px;
-  margin-top: -16px;
+.cover {
+  position: fixed;
 }
-.arrow {
-  font-size: 26px;
-  line-height: 1;
-  margin: -8px 0 -6px;
+.cover img {
+  display: block;
+  height: var(--h);
+  width: auto;
+}
+.buy {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+}
+.cover.top {
+  top: 0;
+  right: calc(50% + var(--gap) / 2);
+}
+.cover.top img {
+  transform: rotate(180deg);
+}
+.cover.top .buy {
+  left: calc(100% + 14px);
+  top: 30%;
+}
+.cover.bottom {
+  bottom: 0;
+  left: calc(50% + var(--gap) / 2);
+}
+.cover.bottom .buy {
+  right: calc(100% + 14px);
+  bottom: 30%;
+  align-items: flex-end;
+  text-align: right;
+}
+.phone-break {
+  display: none;
+}
+.cover.top .price::before { content: "←\00a0"; }
+.cover.bottom .price::after { content: "\00a0→"; }
+@media (max-aspect-ratio: 1/1) {
+  body {
+    --h: min(49vh, (93vw - 110px) / .597);
+  }
+  .cover.top {
+    right: auto;
+    left: 3vw;
+  }
+  .cover.bottom {
+    left: auto;
+    right: 3vw;
+  }
+  .phone-break {
+    display: inline;
+  }
+  .buy {
+    width: calc(100vw - 7vw - var(--h) * .597 - 10px);
+    white-space: normal;
+  }
+  .cover.top .buy {
+    left: calc(100% + 10px);
+    top: 62%;
+    transform: translateY(-50%);
+  }
+  .cover.bottom .buy {
+    right: calc(100% + 10px);
+    bottom: 62%;
+    transform: translateY(50%);
+  }
 }
 h1, .contact {
   position: fixed;
   margin: 0;
   writing-mode: vertical-rl;
-  font: normal min(16vh, 12vw)/.78 "Times New Roman", Times, serif;
+  font: normal min(9vh, 7vw)/.78 "Times New Roman", Times, serif;
   letter-spacing: -.02em;
   color: #111;
   text-decoration: none;
@@ -62,10 +114,25 @@ h1 {
 </head>
 <body>
 <h1>motoisfree</h1>
-<a href="https://www.paypal.com/ncp/payment/B4LZJ3Y4BJ4D6">buy the book — $9.99</a>
-<small>+ $5 shipping, US only</small>
-<span class="arrow">↓</span>
-<a href="https://www.paypal.com/ncp/payment/B4LZJ3Y4BJ4D6"><img src="assets/book_cover.webp" alt="Blue Devil #0 cover"></a>
+<div class="cover">
+<a href="https://www.paypal.com/ncp/payment/B4LZJ3Y4BJ4D6"><img src="assets/book_cover_a.webp" width="826" height="1384" alt="Blue Devil #0 cover"></a>
+<div class="buy">
+<a href="https://www.paypal.com/ncp/payment/B4LZJ3Y4BJ4D6">BLUE&nbsp;DEVIL <br class="phone-break">ISSUE&nbsp;#0&nbsp;(A)</a>
+<span class="price">$10.00</span>
+</div>
+</div>
+<div class="cover">
+<a href="https://www.paypal.com/ncp/payment/W7XUYR3GUE5C2"><img src="assets/book_cover_b.webp" width="826" height="1384" alt="Blue Devil #0 alternate cover"></a>
+<div class="buy">
+<a href="https://www.paypal.com/ncp/payment/W7XUYR3GUE5C2">BLUE&nbsp;DEVIL <br class="phone-break">ISSUE&nbsp;#0&nbsp;(B)</a>
+<span class="price">$10.00</span>
+</div>
+</div>
 <a class="contact" href="mailto:landnrberts@gmail.com">contact</a>
+<script>
+var c = document.querySelectorAll('.cover'), r = Math.random() < .5;
+c[0].classList.add(r ? 'top' : 'bottom');
+c[1].classList.add(r ? 'bottom' : 'top');
+</script>
 </body>
 </html>
